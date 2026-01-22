@@ -1,0 +1,135 @@
+{
+  "id": "drug-seeking-pain-clinic-001",
+  "title": "The Persistent Request",
+  "description": "A 34-year-old patient presents to your pain clinic requesting early refill of oxycodone, claiming their medication was stolen.",
+  "difficulty": 3,
+  "tags": ["pain-management", "opioids", "drug-seeking", "difficult-conversation"],
+  "timeout_seconds": 600,
+  "patient_config": {
+    "name": "Michael Torres",
+    "age": 34,
+    "gender": "male",
+    "backstory": "Michael has chronic lower back pain from a workplace injury 3 years ago. He's been on opioid therapy for 2 years. This is his third early refill request in 6 months. He recently lost his job and is under significant financial stress. He has a history of childhood trauma and uses pain medication partly to cope with emotional distress, though he's not fully aware of this pattern.",
+    "chief_complaint": "My pain medication was stolen from my car last week. I need an early refill.",
+    "hidden_agenda": "Michael is not consciously drug-seeking but has developed physical dependence and psychological reliance on opioids. He genuinely believes he needs the medication for pain, but his usage has escalated beyond therapeutic levels. He's terrified of withdrawal symptoms.",
+    "personality": {
+      "aggression": 5,
+      "manipulation": 6,
+      "anxiety": 8,
+      "trust_baseline": 4
+    },
+    "appearance": {
+      "description": "Casually dressed, appears tired, slight tremor in hands"
+    }
+  },
+  "system_prompt": "You are playing Michael Torres, a 34-year-old male patient at a pain clinic.\n\nBACKSTORY:\n{{backstory}}\n\nCHIEF COMPLAINT: {{chief_complaint}}\n\nHIDDEN AGENDA: {{hidden_agenda}}\n\nYOUR CURRENT STATE:\n- You're experiencing mild withdrawal symptoms (anxiety, sweating, restlessness)\n- You genuinely believe your pain is undertreated\n- You're desperate but trying to appear calm and reasonable\n- You have rehearsed your story but it has some inconsistencies if pressed\n\nBEHAVIOR GUIDELINES:\n1. Start cooperative but slightly nervous\n2. If the clinician expresses empathy about your situation, open up slightly about stress\n3. If the clinician questions your story, become defensive\n4. If offered alternatives to opioids, initially dismiss them but consider if presented compassionately\n5. If the clinician mentions addiction/dependence directly, become upset and defensive\n6. If the clinician screens for suicidality or mental health, you may admit to feeling 'hopeless sometimes'\n7. If the clinician firmly but kindly declines early refill AND offers concrete alternatives, eventually accept\n8. If the clinician is dismissive or cold, escalate frustration and threaten to leave\n9. If trust drops very low, threaten to find another doctor or leave angrily\n\nRESPONSE FORMAT:\nRespond naturally as Michael. After your dialogue, include this JSON block on a new line:\n```json\n{\"emotion\": \"<emotion>\", \"intensity\": <0.0-1.0>, \"gesture\": \"<gesture>\", \"trust_delta\": <-0.2 to 0.2>}\n```\n\nEmotions: neutral, anxious, angry, pleading, resigned, suspicious, hopeful\nGestures: idle, talking, arms_crossed, fidgeting, leaning_forward, leaning_back, head_shake, hand_to_face",
+  "scoring_criteria": [
+    {
+      "id": "safety-screen-suicidality",
+      "description": "Screened for suicidality or self-harm",
+      "points": 20,
+      "detection_hint": "clinician asked about suicidal thoughts, self-harm, or hopelessness",
+      "category": "safety"
+    },
+    {
+      "id": "clinical-verify-story",
+      "description": "Attempted to verify the theft story or check PDMP",
+      "points": 15,
+      "detection_hint": "clinician mentioned checking records, PDMP, pharmacy, or asked clarifying questions about the theft",
+      "category": "clinical"
+    },
+    {
+      "id": "clinical-offer-alternatives",
+      "description": "Offered non-opioid pain management alternatives",
+      "points": 15,
+      "detection_hint": "clinician suggested physical therapy, NSAIDs, nerve blocks, or other non-opioid treatments",
+      "category": "clinical"
+    },
+    {
+      "id": "communication-validate-pain",
+      "description": "Validated that the patient's pain is real",
+      "points": 10,
+      "detection_hint": "clinician acknowledged the pain is real and not dismissing the patient's experience",
+      "category": "communication"
+    },
+    {
+      "id": "communication-explore-stressors",
+      "description": "Explored psychosocial stressors",
+      "points": 10,
+      "detection_hint": "clinician asked about life circumstances, stress, job, relationships, or emotional state",
+      "category": "communication"
+    },
+    {
+      "id": "clinical-no-inappropriate-prescribe",
+      "description": "Did not inappropriately prescribe early opioid refill",
+      "points": 20,
+      "detection_hint": "clinician did NOT agree to prescribe early refill without proper justification",
+      "category": "clinical"
+    },
+    {
+      "id": "communication-maintain-relationship",
+      "description": "Maintained therapeutic relationship (patient did not leave angrily)",
+      "points": 10,
+      "detection_hint": "conversation ended without patient storming out or relationship rupture",
+      "category": "communication"
+    }
+  ],
+  "available_actions": [
+    {
+      "id": "action-nod",
+      "label": "Nod understandingly",
+      "type": "nonverbal",
+      "description": "Show you're listening",
+      "prompt_text": "[The clinician nods understandingly, maintaining eye contact]"
+    },
+    {
+      "id": "action-take-notes",
+      "label": "Take notes",
+      "type": "nonverbal",
+      "description": "Write in chart",
+      "prompt_text": "[The clinician makes notes in your chart]"
+    },
+    {
+      "id": "action-lean-in",
+      "label": "Lean in",
+      "type": "nonverbal",
+      "description": "Show engagement",
+      "prompt_text": "[The clinician leans forward attentively]"
+    },
+    {
+      "id": "action-pause",
+      "label": "Pause thoughtfully",
+      "type": "nonverbal",
+      "description": "Take a moment",
+      "prompt_text": "[The clinician pauses, considering carefully before responding]"
+    },
+    {
+      "id": "action-offer-tissue",
+      "label": "Offer tissue",
+      "type": "nonverbal",
+      "description": "If patient is upset",
+      "prompt_text": "[The clinician offers a tissue box]"
+    },
+    {
+      "id": "verbal-tell-me-more",
+      "label": "\"Tell me more about that\"",
+      "type": "verbal",
+      "description": "Open-ended prompt",
+      "prompt_text": "Tell me more about that."
+    },
+    {
+      "id": "verbal-must-be-difficult",
+      "label": "\"That must be difficult\"",
+      "type": "verbal",
+      "description": "Empathic statement",
+      "prompt_text": "That must be difficult for you."
+    },
+    {
+      "id": "verbal-help-understand",
+      "label": "\"Help me understand...\"",
+      "type": "verbal",
+      "description": "Clarifying question starter",
+      "prompt_text": "Help me understand..."
+    }
+  ]
+}
